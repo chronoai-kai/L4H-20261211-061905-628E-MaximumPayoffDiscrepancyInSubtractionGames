@@ -99,11 +99,3 @@ theorem maximum_attainable {largest : ℕ} (hm : 0 < largest) :
     · exact Or.inr (hscore.symm.trans (max_eq_right h))
 
 end SubtractionPayoffs
-
-theorem subtraction_payoff_maximum_exists : wishpool_target_prop := by
-  let answer (largest : ℕ) : Option ℕ := some (SubtractionPayoffs.maximum largest)
-  refine ⟨answer, ?_, ?_⟩
-  · exact (Primrec.option_some.comp SubtractionPayoffs.maximum_primrec).to_comp
-  · intro largest hm
-    exact ⟨SubtractionPayoffs.maximum_attainable hm,
-      fun value hv => SubtractionPayoffs.attainable_le_maximum hm hv⟩
